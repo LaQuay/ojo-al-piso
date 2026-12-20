@@ -41,6 +41,18 @@ Si no hay muestras fiables, da una conclusión cualitativa o un rango condiciona
 
 Ejemplo sintético con tres anuncios homogéneos de 3.000, 3.200 y 3.400 €/m² útiles y una vivienda de 75 m² útiles. El rango bruto es 225.000–255.000 € y la mediana equivale a 240.000 €. Indica confianza baja si faltan cierres o hay diferencias de edificio. Si el rango ya compara viviendas por reformar, evita descontar de nuevo la misma reforma al estimar el valor.
 
+## Comparar varias viviendas
+
+Usa una tabla con las viviendas en columnas y los mismos criterios en filas. Fija una fecha de referencia, unidades y bases de cálculo comunes. Indica la fuente y el estado de cada dato decisivo. Marca «pendiente» cuando falte evidencia y usa rangos para estimaciones.
+
+- **Precio y coste.** Indica precio pedido, ofertado o pactado y qué incluye. Usa el mismo tipo de superficie para el €/m². Compara el [coste inicial total](analisis-financiero.md#cuánto-cuesta-y-cuándo-hay-que-pagarlo), con impuestos, gastos y puesta en uso. Si faltan partidas, muestra el subtotal y lo pendiente.
+- **Características y requisitos.** Registra el cumplimiento de cada imprescindible con «sí», «no» o «pendiente». Incluye las preferencias que puedan decidir el desempate.
+- **Estado y obras.** Distingue el estado de la vivienda y del edificio. Indica obras imprescindibles, rango de coste y plazo. Separa mejoras opcionales y derramas.
+- **Riesgos y documentación.** Identifica el efecto de cada riesgo sobre precio, plazo o viabilidad. Anota qué documento o comprobación falta y qué bloquea hasta obtenerlo.
+- **Financiación y liquidez.** Si procede, compara préstamo, estado de aprobación, cuota y efectivo necesario en cada hito. Muestra el colchón que quedaría tras la compra y las obras previstas.
+
+Señala qué opciones incumplen un imprescindible y cuáles quedan condicionadas. Recomienda el siguiente paso según las diferencias decisivas y di qué dato podría cambiar la elección.
+
 ## Reforma y decisión
 
 Separa obras imprescindibles, mejoras deseadas e incógnitas. Pide presupuestos desglosados por partidas con impuestos, proyecto o dirección técnica si proceden, licencias, residuos, contingencia y alojamiento temporal. Distingue obras privativas de las comunitarias. Confirma con el ayuntamiento el título habilitante y con la comunidad las autorizaciones si afectan a estructura, fachada, cubierta, patios, conductos o instalaciones comunes. Convierte el coste y el calendario en necesidades de [liquidez](analisis-financiero.md).

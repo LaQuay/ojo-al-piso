@@ -38,6 +38,7 @@ small,.meta,footer{font-size:.875em;color:var(--muted)}
 .summary .meta{color:#a7e7cd}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1em;border-bottom:1px solid var(--line);padding-bottom:1.6em}
 .fact{display:grid;justify-items:start;gap:.3em;align-content:start}
+.fact.destacado{border-left:3px solid var(--green);padding-left:.7em}
 .fact strong{font-size:1.3em;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .badge{display:inline-block;padding:.28em .62em;border-radius:5px;letter-spacing:.035em;background:#ecedec;color:#475251}
 .verificado,.bien,.bajo{color:#06594a;background:var(--tint)}
@@ -104,16 +105,22 @@ footer{margin-top:1.6rem;border-top:1px solid var(--line)}
  #notes:has(.print:empty){display:none}
  .visit{font-size:11pt;line-height:1.42}
  .visit h1{font-size:32pt}
- .visit .facts{row-gap:16pt}
+ .visit .facts{row-gap:10pt}
+ .visit img{max-height:85mm}
+ .visit .checklist ~ section{font-size:10pt;padding-top:8pt}
+ .visit .checklist ~ footer{padding-top:5pt;margin-top:5pt}
+ .visit .checklist{font-size:10pt;line-height:1.3}
+ .visit .task{padding:2pt 0}
+ .visit .task p.print{margin-top:0}
  .visit .summary{padding:15pt}
  .visit figcaption{margin-top:6pt}
  .visit .risks + section{border-top:1px solid var(--line)}
  .visit .risks,.visit .checklist,.page{break-before:page;padding-top:0}
  .visit .risk{padding:10pt 0}
- .visit section:not(.risks,.checklist,.page){padding-top:16pt}
- .visit .task p.print:empty{display:block;height:16pt;border-bottom:1px dotted #92a4a1}
+ .visit section:not(.risks,.checklist,.page,.checklist ~ section){padding-top:16pt}
+ .visit .task p.print:empty{display:block;height:13pt;border-bottom:1px dotted #92a4a1}
  .visit #notes:has(.print:empty){display:block}
- .visit #notes p.print{display:block;min-height:44pt;border-bottom:1px dotted #92a4a1}
+ .visit #notes p.print{display:block;min-height:28pt;border-bottom:1px dotted #92a4a1}
  .visit .task strong{color:var(--green)}
  .visit .task:has(select.problema) strong{color:#8f2c1e}
  .visit .task:has(select.pendiente) strong{color:var(--muted)}
@@ -127,18 +134,22 @@ footer{margin-top:1.6rem;border-top:1px solid var(--line)}
 <svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 15 18 3l15 12v17H3Z"/><path d="M7 21q11-14 22 0-11 14-22 0Z"/><circle cx="18" cy="21" r="3" fill="currentColor"/></svg>
 <div>Ojo al Piso<a href="https://github.com/LaQuay/ojo-al-piso" target="_blank" rel="noopener noreferrer">github.com/LaQuay/ojo-al-piso</a></div></div>
 <nav></nav>
-<div class="print report-date"><div class="meta"></div><time></time></div>
+<div class="print report-date"><div class="meta"></div><time></time><div class="revision"></div></div>
 </header>
 <noscript>Abre este archivo en un navegador con JavaScript. / Open this file in a browser with JavaScript.</noscript>
 <small id="notice" role="status"></small>
 </main>
-<script id="report-data" type="application/json">{"id":"visita-balco","idioma":"ca","titulo":"El pis del balc\u00f3","fecha":"2026-12-20","ubicacion":"Catalunya \u00b7 Exemple fictici","conclusion":"Falta informaci\u00f3 per valorar la compra","resumen":"La fotografia mostra una taca sota la finestra. No se\u2019n pot determinar la causa.","tareas":[{"id":"finestra","grupo":"Durant la visita","texto":"Comprova si hi ha marques d\u2019aigua al marc i pregunta quan van apar\u00e8ixer."}]}</script>
+<script id="report-data" type="application/json">{"id":"visita-balco","idioma":"ca","titulo":"El pis del balc\u00f3","fecha":"2026-12-20","ubicacion":"Catalunya \u00b7 Exemple fictici","conclusion":"Falta informaci\u00f3 per valorar la compra","resumen":"La fotografia mostra una taca sota la finestra. No se\u2019n pot determinar la causa.","tareas":[{"id":"finestra","grupo":"Durant la visita","texto":"Comprova si hi ha marques d\u2019aigua al marc de la finestra."}]}</script>
 <script>
 "use strict";
 const report = JSON.parse(document.querySelector("#report-data").textContent);
 const lang = report.idioma || "es";
 const terms = {
 save: ["Guardar copia HTML","Desa una còpia HTML","Gardar copia HTML","Gorde HTML kopia","Save HTML copy"],
+  revision: ["Revisión","Revisió","Revisión","Berrikuspena","Revised"],
+  source: ["Fuente","Font","Fonte","Iturria","Source"],
+  total: ["Total","Total","Total","Guztira","Total"],
+  subtotal: ["Subtotal","Subtotal","Subtotal","Azpitotala","Subtotal"],
   print: ["Imprimir / PDF","Imprimeix / PDF","Imprimir / PDF","Inprimatu / PDF","Print / PDF"],
   report: ["Informe de compra","Informe de compra","Informe de compra","Erosketa-txostena","Purchase report"],
   decision: ["Recomendación","Recomanació","Recomendación","Gomendioa","Recommendation"],
@@ -236,15 +247,22 @@ function save() {
 
 document.documentElement.lang = lang;
 document.title = report.titulo + " · Ojo al Piso";
+if (tasks.length) {
+  const link = add(nav,"a",t("tasks"));
+  link.href = "#checklist";
+}
 button(nav,t("print"),() => window.print());
 button(nav,t("save"),save,"primary");
 const intro = add(main,"div","","intro");
-const date = new Date(report.fecha+"T00:00:00").toLocaleDateString(lang === "en" ? "en-GB" : lang+"-ES",{dateStyle:"long"});
-add(intro,"div",t("report")+"   /   "+date,"meta screen");
+const formatDate = value => new Date(value+"T00:00:00").toLocaleDateString(lang === "en" ? "en-GB" : lang+"-ES",{dateStyle:"long"});
+const date = formatDate(report.fecha);
+const revision = report.revision && formatDate(report.revision);
+add(intro,"div",t("report")+"   /   "+date+(revision ? "   ·   "+t("revision")+": "+revision : ""),"meta screen");
 document.querySelector(".report-date .meta").textContent = t("report");
 const printedDate = document.querySelector(".report-date time");
 printedDate.dateTime = report.fecha;
 printedDate.textContent = date;
+if (revision) document.querySelector(".report-date .revision").textContent = t("revision")+": "+revision;
 add(intro,"h1",report.titulo);
 if (report.ubicacion) add(intro,"p",report.ubicacion);
 if (report.conclusion || report.resumen) {
@@ -256,10 +274,13 @@ if (report.conclusion || report.resumen) {
 if (report.datos?.length) {
   const facts = add(main,"section","","facts");
   for (const d of report.datos) {
-    const card = add(facts,"div","","fact");
-    add(card,"small",d.etiqueta);
+    const card = add(facts,"div","","fact"+(d.destacado ? " destacado" : ""));
+    const cost = d.destacado && t(d.destacado);
+    const prefix = cost && !d.etiqueta.toLowerCase().startsWith(cost.toLowerCase()) ? cost+" · " : "";
+    add(card,"small",prefix+d.etiqueta);
     add(card,"strong",d.valor);
     add(card,"span",t(d.estado),"badge "+d.estado);
+    if (d.fuente) add(card,"small",t("source")+": "+d.fuente);
   }
 }
 function addPhoto(image) {
@@ -299,6 +320,7 @@ for (const part of report.secciones || []) {
 function checklist() {
   const block = section(t("tasks"));
   block.classList.add("checklist");
+  block.id = "checklist";
   const count = add(block,"strong");
   count.setAttribute("role","status");
   const bar = add(block,"progress");

@@ -21,6 +21,11 @@
       "format": "date",
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
     },
+    "revision": {
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
     "idioma": {
       "type": "string",
       "enum": [
@@ -55,6 +60,13 @@
           "valor": {
             "type": "string",
             "pattern": "\\S"
+          },
+          "fuente": {
+            "type": "string"
+          },
+          "destacado": {
+            "type": "string",
+            "enum": ["total", "subtotal"]
           },
           "estado": {
             "type": "string",

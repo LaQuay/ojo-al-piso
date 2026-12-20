@@ -1,119 +1,96 @@
 # Ojo al Piso
 
-**Versión 1.0** · Una herramienta de código abierto para preparar visitas, comparar costes y decidir qué comprobar antes de comprar vivienda en España.
+**Que no se te escape nada antes de comprar.**
 
-> «El piso tiene ascensor, pero hay tres escalones en el portal. La agencia dice que se puede entrar por el garaje. ¿Qué compruebo antes de reservar?»
+Una Agent Skill de código abierto para analizar viviendas, detectar riesgos, revisar documentación, calcular costes y negociar la compra de tu próxima vivienda en España con ayuda de la inteligencia artificial.
 
-Pide al agente que prepare la segunda visita. Tendrás una lista concreta para recorrer el acceso, medir el paso y
-confirmar quién puede usarlo. Si la entrada sin escalones es imprescindible, esa prueba puede decidir la compra.
+## Qué puedes hacer
 
-Una *Agent Skill* es una carpeta de instrucciones, guías y herramientas que tu asistente de IA consulta cuando las
-necesita. Ojo al Piso reúne las preguntas que suele hacer falta resolver entre el primer anuncio y la escritura.
+- Contrastar superficies, anuncios, planos, estado del edificio y documentación.
+- Preparar visitas y preguntas para vendedores, agencias, comunidades y profesionales.
+- Estimar impuestos, gastos, financiación y coste total de compra, indicando supuestos e incertidumbres.
+- Comparar viviendas e hipotecas, preparar ofertas y revisar condiciones de reserva o arras.
+- Generar informes HTML y PDF con tareas, notas y comprobaciones pendientes.
 
-[Ver el ejemplo en PDF](examples/ejemplo-informe.pdf) · [Descargar el HTML interactivo](examples/ejemplo-informe.html) · [Probar un caso parcial en catalán](examples/parcial.html)
+Puedes empezar con una duda concreta o aportar municipio, presupuesto y requisitos para un análisis más completo. Comparte solo la información necesaria y confirma las decisiones importantes con profesionales.
 
-[![El piso del patio. Portada del informe ficticio con imagen ilustrativa y estimaciones de compra](examples/vista-previa.png)](examples/ejemplo-informe.pdf)
+## Ejemplo
 
-## Prueba una segunda visita
+[Abre el informe de ejemplo en PDF](examples/ejemplo-informe.pdf) · [Descarga el HTML interactivo](examples/ejemplo-informe.html) · [Prueba el ejemplo parcial en catalán](examples/parcial.html)
 
-Una pareja compara tres pisos en Sabadell. El del patio cuesta 228.000 €. Necesitan llegar a casa sin subir escalones.
+Una pareja compara tres pisos en Sabadell. El del patio cuesta 228.000 € y tiene ascensor, pero hay tres escalones en el portal. Necesitan entrar sin subir ninguno. Puedes probar el informe sin instalar la skill.
 
-1. Abre el [informe de cuatro páginas](examples/ejemplo-informe.pdf). Compara cuánto ahorro quedaría si el banco financiara el 75 % en vez del 80 %.
-2. Descarga y abre el [HTML interactivo](examples/ejemplo-informe.html). Marca un problema en la entrada lateral y apunta «También hay un escalón».
-3. Descarga la copia y vuelve a abrirla. Comprueba que conserva tu nota.
-4. Pasa la copia a tu asistente con Ojo al Piso y pregunta «Necesitamos acceso sin escalones. ¿Qué cambia después de la visita?».
-
-La respuesta debería reconsiderar la segunda visita y pedir una alternativa accesible antes de seguir. El HTML guarda tus observaciones. El asistente revisa la recomendación.
-
-Todos los datos del ejemplo son ficticios. La imagen del patio se generó con IA. Para una consulta breve, prueba el [informe parcial en catalán](examples/parcial.html).
-
-## Qué puedes preguntarle
-
-- «El anuncio dice 91 m² y el plano marca 76. ¿Qué superficie uso para comparar precios?»
-- «El acta habla de rehabilitar la fachada. ¿Qué pregunto si todavía no hay derrama?»
-- «Tengo dos hipotecas. ¿Cuánto me cuesta cada una al año si incluyo seguros y bonificaciones?»
-- «La agencia me pide subir mi oferta hoy. Ayúdame a responder sin pasarme de presupuesto».
-- «El banco me da veinte días para firmar. Revisa las condiciones de devolución del depósito».
-- «Compramos sobre plano. ¿Qué documentación pedimos antes del siguiente pago?»
-- «Prepara un informe de visita en gallego. Marca lo que todavía no sabemos».
-
-Puedes empezar con una sola duda. Para un análisis completo, añade municipio, tipo de compra, presupuesto aproximado y
-requisitos imprescindibles. Comparte únicamente la información necesaria.
+[![Portada del informe ficticio con una imagen del patio generada con IA](examples/vista-previa.png)](examples/ejemplo-informe.pdf)
 
 ## Instalación
 
-Descarga el repositorio y coloca su contenido en una carpeta llamada `ojo-al-piso` dentro del directorio de skills de tu
-agente. Comprueba que `SKILL.md` quede justo dentro de esa carpeta, junto a `references/`, `assets/` y `scripts/`.
+Una skill es una carpeta de instrucciones que consulta tu asistente de IA. En GitHub, elige **Code → Download ZIP**, descomprime el archivo y llama a la carpeta `ojo-al-piso`. Dentro deben quedar `SKILL.md`, `references/`, `assets/` y `scripts/`.
 
-Si usas Git, puedes obtener una copia con este comando.
+Si prefieres usar Git, ejecuta este comando.
 
 ```sh
 git clone https://github.com/LaQuay/ojo-al-piso.git
 ```
 
-Para utilizarla en un proyecto concreto, copia la carpeta en una de estas ubicaciones relativas a la raíz del proyecto.
+Coloca la carpeta en la ruta de tu asistente, dentro del proyecto.
 
-| Agente y documentación oficial                        | Ubicación final                         |
-|-------------------------------------------------------|-----------------------------------------|
-| [Codex](https://developers.openai.com/codex/skills/)  | `.agents/skills/ojo-al-piso/SKILL.md`   |
-| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/ojo-al-piso/SKILL.md`   |
-| [OpenCode](https://opencode.ai/docs/skills/)          | `.opencode/skills/ojo-al-piso/SKILL.md` |
+| Agente | Ruta relativa al proyecto |
+|---|---|
+| [Codex](https://developers.openai.com/codex/skills/) | `.agents/skills/ojo-al-piso/` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `.claude/skills/ojo-al-piso/` |
+| [OpenCode](https://opencode.ai/docs/skills/) | `.opencode/skills/ojo-al-piso/` |
 
-Abre el proyecto en una sesión nueva. Prueba «Usa ojo-al-piso para preparar mi primera visita a un ático con terraza».
-Las rutas proceden de la documentación de cada agente. Falta validar la instalación de extremo a extremo en cada uno.
+Abre una sesión nueva y prueba «Usa ojo-al-piso para preparar mi primera visita a un ático con terraza».
 
 ## Lleva el informe a la visita
 
-Descarga el [archivo HTML de ejemplo](examples/ejemplo-informe.html) desde GitHub y ábrelo en el navegador. Si ves
-código, usa **Download raw file**. El informe funciona sin conexión. Algunos visores de móvil o mensajería bloquean
-JavaScript.
+En el ejemplo, prueba la entrada lateral. Marca un problema, escribe «También hay un escalón» y guarda una copia. Pregunta al asistente «Necesitamos acceso sin escalones. ¿Qué cambia después de la visita?». El HTML guarda tus notas y el asistente revisa la recomendación.
 
-1. Marca una comprobación como conforme o con problema. Filtra las pendientes y añade notas.
-2. Pulsa **Guardar copia HTML** y vuelve a abrir la descarga para continuar. También puedes guardar en el navegador si
-   lo permite.
+Descarga el [archivo HTML de ejemplo](examples/ejemplo-informe.html) y ábrelo en el navegador. Si ves código, usa **Download raw file**. El informe funciona sin conexión; algunos visores de móvil o mensajería bloquean JavaScript.
+
+1. Marca una comprobación como conforme o con problema, filtra las pendientes y añade notas.
+2. Pulsa **Guardar copia HTML** y vuelve a abrir la descarga para continuar. También puedes guardar en el navegador si lo permite.
 3. Devuelve la copia al agente para actualizar el análisis. Una tarea revisada puede seguir teniendo un problema.
 4. Usa **Imprimir / PDF** para compartir una versión estática con todas las tareas y notas.
 
-### Genera tu propio archivo
+### Genera tu propio informe
 
-Para generar informes necesitas Python 3.10 o posterior, sin paquetes adicionales. Ejecuta desde la raíz del repositorio
-y elige nombres de salida nuevos.
+Necesitas Python 3.10 o posterior, sin paquetes adicionales. Desde la raíz del repositorio, crea `privado/` una sola vez. Git ignora esa carpeta. Elige nombres de salida nuevos.
 
 ```sh
-python scripts/generate-report.py examples/ejemplo-datos.json visita.html --pdf visita.pdf
-python scripts/generate-report.py examples/parcial.json visita-parcial.html
+mkdir privado
+python scripts/generate-report.py examples/ejemplo-datos.json privado/visita.html --pdf privado/visita.pdf
+python scripts/generate-report.py examples/parcial.json privado/visita-parcial.html
 ```
 
-Abre `visita.html` con un navegador. Para el PDF automático hace falta Chromium, Chrome o Edge instalado y detectable.
-Si falta, imprime el HTML en A4 y elige guardar como PDF. Consulta
-la [guía del formato y las actualizaciones](references/generacion-informe.md).
+El código de salida es `0` si se generan todos los archivos solicitados, `1` si falla la validación o la generación principal y `2` si solo falla el PDF solicitado. En ese caso conserva el HTML e imprímelo en A4. Para automatizar el PDF necesitas Chromium, Chrome o Edge. Consulta la [guía de generación y actualizaciones](references/generacion-informe.md).
 
 ## Alcance y límites
 
-La skill cubre la compra residencial en España. Incluye un [marco estatal](references/normativa-espana.md) y
-una [guía específica de Cataluña](references/comunidades-autonomas/cataluna.md). Para otras comunidades, el agente debe
-consultar fuentes autonómicas y municipales vigentes. La cobertura territorial aún requiere pruebas reales.
+La skill se centra en la compra residencial en España. Incluye un [marco estatal](references/normativa-espana.md) y una [guía específica de Cataluña](references/comunidades-autonomas/cataluna.md). Para otras comunidades, el agente debe consultar fuentes autonómicas y municipales vigentes.
 
-Puedes conversar y pedir informes en español, catalán, gallego, euskera o inglés. Por defecto se usa español.
+Puedes conversar y pedir informes en español, catalán, gallego, euskera o inglés. Por defecto se usa español. Sin navegación, el agente debe indicar qué precios, normas o impuestos no ha podido confirmar. Si no puede leer un anuncio o imágenes, aporta un extracto o descripción.
 
-Sin navegación, el agente debe señalar qué precios, normas o impuestos no ha podido confirmar. Si no puede ver el
-anuncio o leer imágenes, aporta un extracto o descripción. Sin ejecución de scripts, puedes generar los archivos
-localmente.
-
-Contrasta las decisiones importantes con un profesional. Un informe orientativo no sustituye una inspección, una
-tasación ni el asesoramiento jurídico, fiscal o financiero.
+El informe es orientativo y no sustituye una inspección, tasación ni asesoramiento jurídico, fiscal o financiero.
 
 ## Privacidad
 
-Ojo al Piso no tiene servidor ni telemetría propios. El proveedor de IA puede tratar lo que compartas según sus
-condiciones. Antes de subir un documento, oculta nombres, firmas, identificadores, direcciones y datos bancarios.
+Ojo al Piso no tiene servidor ni telemetría propios. El proveedor de IA puede tratar lo que compartas según sus condiciones. Antes de subir documentos, oculta nombres, firmas, identificadores, direcciones y datos bancarios.
 
-Guarda los informes personales fuera del repositorio. La copia descargada incluye las notas y las imágenes integradas.
-Evita guardar en equipos compartidos y revisa el contenido antes de enviarlo.
+Guarda tus informes fuera del repositorio o en `privado/`. La copia incluye notas e imágenes. Para compartirla, pide otra versión sin ahorros, presupuesto máximo, estrategia de negociación, notas ni datos personales innecesarios.
+
+## Cómo se ha probado
+
+Los 15 casos de desarrollo ayudaron a ajustar la skill. Para comprobar cómo respondía a preguntas nuevas, fijamos cinco casos ficticios y sus criterios antes de empezar. Congelamos la versión y ejecutamos cada consulta una vez con la skill y otra sin ella, en sesiones separadas de GPT-6.1 Terra Medium, sin navegación.
+
+GPT-6.2 Sol Medium evaluó las respuestas sin conocer la variante. Cumplieron los criterios 5 de 5 con la skill y 4 de 5 sin ella. En el caso del garaje, la respuesta sin skill omitió comprobar si la plaza figuraba en la compraventa.
+
+El evaluador aceptó «aclara por escrito qué incluye el precio» como comprobación de la inclusión de la plaza. Una sola diferencia en cinco casos no demuestra una ventaja general ni garantiza la exactitud jurídica.
+
+Después de la evaluación corregimos el tratamiento de notas borradas, la fecha de impresión y el destacado de costes. No repetimos los casos.
 
 ## Colabora
 
-Consulta [cómo contribuir](CONTRIBUTING.md) y los [15 casos ficticios](tests/casos-de-prueba.md). Puedes proponer una
-mejora a partir de una sola pregunta que el agente haya resuelto mal.
+Consulta [cómo contribuir](CONTRIBUTING.md) y los [casos ficticios de prueba](tests/casos-de-prueba.md). Puedes proponer una mejora a partir de una pregunta que el agente haya resuelto mal.
 
 Marc Vila (LaQuay) · [Licencia MIT](LICENSE)

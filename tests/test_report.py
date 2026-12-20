@@ -122,6 +122,94 @@ class ReportTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 report.update_from_copy({**self.data, "id": "otro"}, path)
 
+    def test_update_requires_explicit_discard_and_keeps_original_date(self):
+        old = {**self.data, "tareas": [
+            {"id": "a", "grupo": "g", "texto": "t", "estado": "problema"},
+            {"id": "b", "grupo": "g", "texto": "t", "nota": "fuga"},
+        ]}
+        new = {**self.data, "fecha": "2026-12-21", "conclusion": "Nueva"}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "copia.html"
+            path.write_text(report.render(old, '<script id="report-data" type="application/json">__REPORT_JSON__</script>'), encoding="utf-8")
+            for discarded in ((), ("a",), ("a", "b", "desconocida")):
+                with self.subTest(discarded=discarded), self.assertRaises(ValueError):
+                    report.update_from_copy(new, path, discarded)
+                self.assertEqual(new["fecha"], "2026-12-21")
+            report.update_from_copy(new, path, ("a", "b"))
+            self.assertEqual(new["fecha"], old["fecha"])
+            self.assertEqual(new["conclusion"], "Nueva")
+            self.assertNotIn("revision", new)
+
+    def test_update_rejects_conflicting_notes_and_states(self):
+        task = {"id": "a", "grupo": "g", "texto": "t", "estado": "problema", "nota": "antigua"}
+        old = {**self.data, "notas": "anterior", "tareas": [task]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "copia.html"
+            path.write_text(report.render(old, '<script id="report-data" type="application/json">__REPORT_JSON__</script>'), encoding="utf-8")
+            for change in (
+                {"notas": "nueva"},
+                {"tareas": [{**task, "nota": "nueva"}]},
+                {"tareas": [{**task, "estado": "bien"}]},
+            ):
+                new = {**self.data, **change}
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "conflicto"):
+                    report.update_from_copy(new, path)
+            new = {**self.data, "tareas": [{**task, "estado": "pendiente", "nota": ""}]}
+            report.update_from_copy(new, path)
+            self.assertEqual(new["tareas"][0], task)
+            self.assertEqual(new["notas"], "anterior")
+
+    def test_cleared_values_are_not_reinstated_from_stale_json(self):
+        task = {"id": "a", "grupo": "g", "texto": "t"}
+        saved = {**self.data, "notas": "", "tareas": [{**task, "nota": "", "estado": "pendiente"}]}
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "copia.html"
+            path.write_text(report.render(saved, report.TEMPLATE.read_text("utf-8")), encoding="utf-8")
+            for change in ({"notas": "privada"}, {"tareas": [{**task, "nota": "privada"}]},
+                           {"tareas": [{**task, "estado": "problema"}]}):
+                with self.subTest(change=change), self.assertRaisesRegex(ValueError, "conflicto"):
+                    report.update_from_copy({**self.data, **change}, path)
+            self.assertEqual(report.update_from_copy({**self.data, "tareas": [task]}, path), saved)
+
+    def test_single_highlighted_cost(self):
+        fact = {"etiqueta": "Compra", "valor": "100", "estado": "estimado", "destacado": "total"}
+        report.validate({**self.data, "datos": [fact]})
+        with self.assertRaisesRegex(ValueError, "destacar"):
+            report.validate({**self.data, "datos": [fact, {**fact, "destacado": "subtotal"}]})
+
+    def test_command_requires_each_discard_before_writing_html(self):
+        old = {**self.data, "tareas": [
+            {"id": "a", "grupo": "g", "texto": "t", "estado": "problema"},
+            {"id": "b", "grupo": "g", "texto": "t", "nota": "fuga"},
+        ]}
+        with tempfile.TemporaryDirectory() as folder, redirect_stderr(StringIO()):
+            directory = Path(folder)
+            source, saved, output = (directory / name for name in ("datos.json", "copia.html", "salida.html"))
+            source.write_text(json.dumps(self.data), encoding="utf-8")
+            saved.write_text(report.render(old, '<script id="report-data" type="application/json">__REPORT_JSON__</script>'), encoding="utf-8")
+            args = [str(source), str(output), "--actualizar", str(saved), "--descartar-tarea", "a"]
+            self.assertEqual(report.main(args), 1)
+            self.assertFalse(output.exists())
+            self.assertEqual(report.main(args + ["--descartar-tarea", "b"]), 0)
+            self.assertTrue(output.exists())
+
+    def test_revision_is_explicit_and_validated(self):
+        with tempfile.TemporaryDirectory() as folder:
+            old = {**self.data, "fecha": "2026-12-17", "revision": "2026-12-19"}
+            path = Path(folder) / "copia.html"
+            path.write_text(report.render(old, '<script id="report-data" type="application/json">__REPORT_JSON__</script>'), encoding="utf-8")
+            new = {**self.data, "revision": "2026-12-21"}
+            report.update_from_copy(new, path)
+            self.assertEqual(new["revision"], "2026-12-21")
+            self.assertEqual(new["fecha"], old["fecha"])
+            self.assertEqual(report.update_from_copy(self.data.copy(), path)["revision"], old["revision"])
+            with self.assertRaises(ValueError):
+                report.update_from_copy({**new, "revision": "2026-12-18"}, path)
+            with self.assertRaises(ValueError):
+                report.validate({**new, "revision": "2026-12-16"})
+            with self.assertRaises(ValueError):
+                report.validate({**new, "revision": "2026-02-29"})
+
     def test_marker_count(self):
         for template in ("", "__REPORT_JSON____REPORT_JSON__"):
             with self.assertRaises(ValueError):
@@ -175,10 +263,49 @@ class ReportTests(unittest.TestCase):
             html = Path(folder) / "informe.html"
             pdf = html.with_suffix(".pdf")
             args = [str(ROOT / "examples/parcial.json"), str(html), "--pdf", str(pdf)]
-            self.assertEqual(report.main(args), 0)
+            self.assertEqual(report.main(args), 2)
             self.assertTrue(html.exists())
             self.assertFalse(pdf.exists())
             self.assertEqual(report.main(args), 1)
+
+    def test_interrupted_pdf_copy_preserves_html_and_allows_retry(self):
+        def fake_browser(command, **kwargs):
+            target = next(arg.split("=", 1)[1] for arg in command if arg.startswith("--print-to-pdf="))
+            Path(target).write_bytes(b"%PDF-test")
+            return report.subprocess.CompletedProcess(command, 0)
+
+        def interrupt(src, dest):
+            dest.write(src.read(4))
+            raise OSError("escritura interrumpida")
+
+        with (
+            tempfile.TemporaryDirectory() as folder,
+            patch.object(report, "find_browser", return_value="chrome"),
+            patch.object(report.subprocess, "run", side_effect=fake_browser),
+            redirect_stderr(StringIO()),
+        ):
+            html = Path(folder) / "informe.html"
+            pdf = html.with_suffix(".pdf")
+            args = [str(ROOT / "examples/parcial.json"), str(html), "--pdf", str(pdf)]
+            with patch.object(report.shutil, "copyfileobj", side_effect=interrupt):
+                self.assertEqual(report.main(args), 2)
+            self.assertIn("report-data", html.read_text(encoding="utf-8"))
+            self.assertFalse(pdf.exists())
+            report.print_pdf("prueba", pdf)
+            with self.assertRaises(FileExistsError):
+                report.print_pdf("otra prueba", pdf)
+            self.assertEqual(pdf.read_bytes(), b"%PDF-test")
+
+    def test_pdf_failure_and_argument_errors_use_distinct_exit_codes(self):
+        with tempfile.TemporaryDirectory() as folder, redirect_stderr(StringIO()) as errors:
+            html = Path(folder) / "informe.html"
+            pdf = html.with_suffix(".pdf")
+            with patch.object(report, "print_pdf", side_effect=OSError("fallo")):
+                self.assertEqual(report.main([str(ROOT / "examples/parcial.json"), str(html), "--pdf", str(pdf)]), 2)
+            self.assertTrue(html.exists())
+            self.assertIn("HTML generado", errors.getvalue())
+            self.assertEqual(report.main([]), 1)
+            self.assertEqual(report.main([str(ROOT / "examples/parcial.json"), str(html), "--descartar-tarea", "a"]), 1)
 
     def test_example_mortgage_against_monthly_balance(self):
         example = json.loads((ROOT / "examples/ejemplo-datos.json").read_text("utf-8"))

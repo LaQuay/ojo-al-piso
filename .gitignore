@@ -29,4 +29,5 @@ dist/
 
 # Evaluaciones internas y borrador de publicación
 /evals/
+/privado/
 /LANZAMIENTO.md

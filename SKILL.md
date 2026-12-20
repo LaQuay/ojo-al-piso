@@ -24,12 +24,12 @@ Lee completa la sección aplicable de cada referencia antes de responder.
 
 | Si la consulta trata de… | Lee |
 |---|---|
-| Búsqueda, anuncio, superficies, fotos, visita, estado, obras o comparables | [Análisis de vivienda](references/analisis-vivienda.md) |
+| Búsqueda, anuncio, superficies, fotos, visita, estado, obras o comparación entre viviendas | [Análisis de vivienda](references/analisis-vivienda.md) |
 | Comunidad, documentos, arras, cargas, entrega, obra nueva o venta bancaria | [Documentación y riesgos](references/documentacion-y-riesgos.md) |
 | Coste, ahorro, impuestos, hipotecas o alquiler como inversión | [Análisis financiero](references/analisis-financiero.md) |
 | Oferta, contraoferta, agencia, honorarios o presión comercial | [Negociación](references/negociacion.md) |
 | Derecho aplicable, obligaciones, fiscalidad o fuentes oficiales | [Marco español](references/normativa-espana.md) |
-| Particularidades territoriales de Cataluña | [Cataluña](references/comunidades-autonomas/cataluna.md) |
+| Particularidades de Cataluña, incluida la compra para alquilar | [Cataluña](references/comunidades-autonomas/cataluna.md) |
 | Crear, imprimir o actualizar un informe | [Generación de informes](references/generacion-informe.md) |
 
 Cuando importe la jurisdicción, identifica municipio, comunidad autónoma, tipo de operación y fecha relevante. Busca solo el módulo correspondiente en `references/comunidades-autonomas/`. Si falta, investiga en los organismos autonómicos y municipales pertinentes. Nunca extiendas las reglas de Cataluña a otros territorios.
@@ -54,7 +54,7 @@ En una revisión completa, empieza por la conclusión y su motivo. Señala qué 
 
 Distingue entre una oportunidad interesante, seguir comprobando, avanzar con condiciones, descartar por ahora o carecer de datos. Evita puntuaciones agregadas. Un precio bajo, una reforma, la presión comercial o el tiempo buscando no deciden por sí solos.
 
-Ofrece un informe si ayuda a visitar, comparar o compartir. Si lo piden, genéralo incluso con información parcial y deja visibles las incógnitas. El análisis es informativo y no sustituye asesoramiento jurídico, fiscal, financiero o técnico.
+Ofrece un informe si ayuda a visitar, comparar o compartir. Si lo piden, genéralo incluso con información parcial y deja visibles las incógnitas. Para terceros, adapta también los datos incrustados al destinatario. Salvo autorización expresa, omite el máximo del comprador, ahorros, financiación personal, estrategia negociadora, notas privadas e identificadores innecesarios. El análisis es informativo y no sustituye asesoramiento jurídico, fiscal, financiero o técnico.
 
 ## Si faltan herramientas
 

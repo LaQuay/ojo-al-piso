@@ -7,6 +7,6 @@
   "conclusion": "Falta informació per valorar la compra",
   "resumen": "La fotografia mostra una taca sota la finestra. No se’n pot determinar la causa.",
   "tareas": [
-    {"id":"finestra","grupo":"Durant la visita","texto":"Comprova si hi ha marques d’aigua al marc i pregunta quan van aparèixer."}
+    {"id":"finestra","grupo":"Durant la visita","texto":"Comprova si hi ha marques d’aigua al marc de la finestra."}
   ]
 }
