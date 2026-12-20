@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Ojo al Piso</title>
+<style>
+:root{--ink:#172e31;--green:#00675d;--line:#d6dedb;--muted:#486062;--paper:#fffefa;--tint:#e5f3ed}
+*{box-sizing:border-box}
+body{margin:0;background:#edf1ee;color:var(--ink);font:16px/1.53 "Segoe UI",system-ui,sans-serif;overflow-wrap:anywhere}
+main{max-width:980px;margin:auto;background:var(--paper);padding:0 clamp(17px,5vw,62px) 2rem}
+header,nav,.row,.brand,.filters{display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding:1.2rem 0;border-bottom:2px solid var(--ink)}
+.brand{font-size:1.15em;font-weight:750;letter-spacing:-.04em}
+.brand a{display:block;font-size:.69em;font-weight:500;letter-spacing:normal}
+footer p{margin:.45em 0}
+footer strong{color:var(--ink)}
+svg{width:35px;height:35px;color:var(--green)}
+button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #92a4a1;border-radius:7px;padding:.62em .85em;max-width:100%}
+button,select{cursor:pointer;font-size:.88em;font-weight:600;min-height:44px}
+button:hover,select:hover{border-color:var(--green);box-shadow:0 0 0 1px var(--green)}
+button.primary,button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+:focus-visible{outline:3px solid #166cbc;outline-offset:3px}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,p,figure,ul{margin:0}
+h1,h2{font-family:Georgia,serif;font-weight:normal;line-height:1.12;letter-spacing:-.03em}
+h1{font-size:clamp(2.1em,5vw,3.55em);margin:.2em 0}
+h2{font-size:1.85em;margin-bottom:.6em}
+h3{font-size:1.06em;line-height:1.4}
+small,.meta,footer{font-size:.875em;color:var(--muted)}
+.meta,.badge{font-size:.74em;font-weight:700;letter-spacing:.075em;text-transform:uppercase}
+.intro,section,footer{padding-top:1.8rem}
+.summary{background:#153e40;color:white;border-radius:12px;padding:1.4em;margin-top:1.5rem}
+.summary h2{font:650 1.24em/1.3 "Segoe UI",system-ui,sans-serif;letter-spacing:-.02em;margin:.25em 0}
+.summary .meta{color:#a7e7cd}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:1em;border-bottom:1px solid var(--line);padding-bottom:1.6em}
+.fact{display:grid;justify-items:start;gap:.3em;align-content:start}
+.fact strong{font-size:1.3em;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.badge{display:inline-block;padding:.28em .62em;border-radius:5px;letter-spacing:.035em;background:#ecedec;color:#475251}
+.verificado,.bien,.bajo{color:#06594a;background:var(--tint)}
+.declarado{color:#2c5071;background:#e6eff9}
+.estimado,.medio{color:#794600;background:#fff0cd}
+.alto,.problema{color:#8f2c1e;background:#fbe7e0}
+.risk{display:grid;align-items:baseline;gap:.55rem;border-top:1px solid var(--line);padding:1rem 0}
+.risk div{display:grid;gap:.3em}
+.action{color:var(--green);font-weight:600}
+ul{padding-left:1.3em}
+li+li{margin-top:.55em}
+li::marker{color:var(--green)}
+img{display:block;max-width:100%;max-height:55vh;border-radius:8px}
+figure{margin-top:1em}
+figcaption{font-size:.84em;color:var(--muted);margin-top:.4em}
+.tips{margin-top:1.6em;padding:1.3em;background:var(--tint);border-radius:10px}
+.tips h2{color:var(--green)}
+.tips li::marker{font-weight:700}
+.visit figure img{margin:auto}
+progress{display:block;width:100%;height:10px;accent-color:var(--green);margin:.6rem 0}
+.filters{gap:.4em;margin-top:1rem}
+.group{margin-top:1.3em}
+.group h3{padding:.65rem .8rem;background:#edf2f0;border-radius:6px}
+.task{padding:.9em .2em;border-bottom:1px solid var(--line)}
+.task label{flex:1 1 270px;font-weight:500}
+textarea{display:block;resize:vertical;width:100%;margin-top:.65em;field-sizing:content;min-height:3em;max-height:45vh}
+#notes textarea{min-height:6em}
+.print,[hidden]{display:none}
+footer{margin-top:1.6rem;border-top:1px solid var(--line)}
+#notice:not(:empty){display:block;margin-top:1em;font-weight:600;color:var(--green)}
+@media(min-width:660px){
+ main{margin:2rem auto;border-radius:16px;box-shadow:0 8px 36px #1939390d}
+ .risk{grid-template-columns:7.5rem 1fr}
+ .risk .badge{justify-self:start}
+}
+@page{size:A4;margin:15mm 16mm}
+@media print{
+ html,body,main{background:white;margin:0;padding:0;box-shadow:none}
+ body{font-size:10pt;line-height:1.35;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ header{padding:0 0 8pt}
+ .report-date{text-align:right}
+ .report-date time{display:block}
+ h1{font-size:28pt}
+ h2{font-size:17pt}
+ .intro,section,footer{padding-top:10pt}
+ .summary{margin-top:12pt;padding:11pt;background:#edf5f2;color:var(--ink);border-left:3pt solid var(--green)}
+ .summary .meta{color:var(--green)}
+ .facts{grid-template-columns:repeat(4,1fr);padding-bottom:10pt}
+ .risk{grid-template-columns:60pt 1fr;padding:5pt 0}
+ .risk .badge{justify-self:start}
+ nav,button,select,textarea,.screen,#notice{display:none!important}
+ .print:not(:empty){display:block;white-space:pre-wrap;margin-top:.3em}
+ .task[hidden],.group[hidden]{display:block}
+ .task{padding:4pt 0}
+ footer{margin-top:8pt;break-inside:avoid;font-size:8.5pt}
+ .group h3{padding:4pt 6pt}
+ .task label{flex-basis:60%}
+ .group{margin-top:6pt}
+ h2,h3,.intro,.row{break-after:avoid}
+ .task,.fact,.risk,li,figure,.summary{break-inside:avoid}
+ .task .row{break-after:auto}
+ section a::after{content:" (" attr(href) ")";font-size:.9em}
+ img{max-height:100mm}
+ #notes:has(.print:empty){display:none}
+ .visit{font-size:11pt;line-height:1.42}
+ .visit h1{font-size:32pt}
+ .visit .facts{row-gap:16pt}
+ .visit .summary{padding:15pt}
+ .visit figcaption{margin-top:6pt}
+ .visit .risks + section{border-top:1px solid var(--line)}
+ .visit .risks,.visit .checklist,.page{break-before:page;padding-top:0}
+ .visit .risk{padding:10pt 0}
+ .visit section:not(.risks,.checklist,.page){padding-top:16pt}
+ .visit .task p.print:empty{display:block;height:16pt;border-bottom:1px dotted #92a4a1}
+ .visit #notes:has(.print:empty){display:block}
+ .visit #notes p.print{display:block;min-height:44pt;border-bottom:1px dotted #92a4a1}
+ .visit .task strong{color:var(--green)}
+ .visit .task:has(select.problema) strong{color:#8f2c1e}
+ .visit .task:has(select.pendiente) strong{color:var(--muted)}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M3 15 18 3l15 12v17H3Z"/><path d="M7 21q11-14 22 0-11 14-22 0Z"/><circle cx="18" cy="21" r="3" fill="currentColor"/></svg>
+<div>Ojo al Piso<a href="https://github.com/LaQuay/ojo-al-piso" target="_blank" rel="noopener noreferrer">github.com/LaQuay/ojo-al-piso</a></div></div>
+<nav></nav>
+<div class="print report-date"><div class="meta"></div><time></time></div>
+</header>
+<noscript>Abre este archivo en un navegador con JavaScript. / Open this file in a browser with JavaScript.</noscript>
+<small id="notice" role="status"></small>
+</main>
+<script id="report-data" type="application/json">__REPORT_JSON__</script>
+<script>
+"use strict";
+const report = JSON.parse(document.querySelector("#report-data").textContent);
+const lang = report.idioma || "es";
+const terms = {
+save: ["Guardar copia HTML","Desa una còpia HTML","Gardar copia HTML","Gorde HTML kopia","Save HTML copy"],
+  print: ["Imprimir / PDF","Imprimeix / PDF","Imprimir / PDF","Inprimatu / PDF","Print / PDF"],
+  report: ["Informe de compra","Informe de compra","Informe de compra","Erosketa-txostena","Purchase report"],
+  decision: ["Recomendación","Recomanació","Recomendación","Gomendioa","Recommendation"],
+  verificado: ["Verificado","Verificat","Verificado","Egiaztatua","Verified"],
+  declarado: ["Declarado","Declarat","Declarado","Adierazia","Reported"],
+  estimado: ["Estimado","Estimat","Estimado","Zenbatetsia","Estimated"],
+  desconocido: ["Sin confirmar","Sense confirmar","Sen confirmar","Baieztatu gabe","Unknown"],
+  risks: ["Riesgos y próximos pasos","Riscos i passos següents","Riscos e seguintes pasos","Arriskuak eta hurrengo urratsak","Risks and next steps"],
+  alto: ["Alto","Alt","Alto","Handia","High"],
+  medio: ["Medio","Mitjà","Medio","Ertaina","Medium"],
+  bajo: ["Bajo","Baix","Baixo","Txikia","Low"],
+  tasks: ["Comprobaciones","Comprovacions","Comprobacións","Egiaztapenak","Checklist"],
+  warning: ["El progreso mide tareas revisadas. Puede haber problemas sin resolver.","El progrés mesura tasques revisades. Hi pot haver problemes sense resoldre.","O progreso mide tarefas revisadas. Pode haber problemas sen resolver.","Aurrerapenak berrikusitako zereginak neurtzen ditu. Arazoak egon daitezke konpondu gabe.","Progress counts reviewed tasks. Issues may remain unresolved."],
+  all: ["Todas","Totes","Todas","Guztiak","All"],
+  open: ["Pendientes","Pendents","Pendentes","Egiteko","Pending"],
+  done: ["Revisadas","Revisades","Revisadas","Berrikusiak","Reviewed"],
+  pendiente: ["Pendiente","Pendent","Pendente","Egiteko","Pending"],
+  bien: ["Conforme","Conforme","Conforme","Ados","Passed"],
+  problema: ["Con problema","Amb problema","Con problema","Arazoa dago","Issue found"],
+  note: ["Añadir nota","Afegeix una nota","Engadir nota","Gehitu oharra","Add a note"],
+  notes: ["Notas personales","Notes personals","Notas persoais","Ohar pertsonalak","Personal notes"],
+  sources: ["Fuentes","Fonts","Fontes","Iturriak","Sources"],
+  reminder: ["Guarda una copia HTML antes de cerrar para conservar los cambios.","Desa una còpia HTML abans de tancar per conservar els canvis.","Garda unha copia HTML antes de pechar para conservar os cambios.","Aldaketak mantentzeko, gorde HTML kopia itxi aurretik.","Save an HTML copy before closing to keep your changes."],
+  download: ["Abre la copia descargada para continuar.","Obre la còpia descarregada per continuar.","Abre a copia descargada para continuar.","Ireki deskargatutako kopia jarraitzeko.","Open the downloaded copy to continue."],
+  store: ["Guardar en este navegador","Desa en aquest navegador","Gardar neste navegador","Gorde nabigatzaile honetan","Save in this browser"],
+  restore: ["Restaurar notas y tareas","Recupera notes i tasques","Restaurar notas e tarefas","Leheneratu oharrak eta zereginak","Restore notes and tasks"],
+  stored: ["Copia guardada en este navegador.","Còpia desada en aquest navegador.","Copia gardada neste navegador.","Kopia nabigatzaile honetan gorde da.","Copy saved in this browser."],
+  replace: ["¿Sustituir las notas y estados actuales?","Vols substituir les notes i els estats actuals?","Substituír as notas e os estados actuais?","Uneko oharrak eta egoerak ordeztu?","Replace current notes and statuses?"],
+  warningTitle: ["Informe orientativo y no oficial","Informe orientatiu i no oficial","Informe orientativo e non oficial","Txosten orientagarria eta ez-ofiziala","Unofficial report for guidance only"],
+  credit: ["Creado por Marc Vila (LaQuay)","Creat per Marc Vila (LaQuay)","Creado por Marc Vila (LaQuay)","Egilea: Marc Vila (LaQuay)","Created by Marc Vila (LaQuay)"],
+  disclaimer: [
+    "Este informe se ha elaborado con ayuda de inteligencia artificial y puede contener errores, omisiones o información desactualizada. Verifica la información con fuentes oficiales y consulta a un profesional cualificado antes de firmar documentos, entregar dinero o asumir compromisos. Ojo al Piso no sustituye el asesoramiento jurídico, fiscal, financiero o técnico.",
+    "Aquest informe s’ha elaborat amb l’ajuda d’intel·ligència artificial i pot contenir errors, omissions o informació desactualitzada. Verifica la informació amb fonts oficials i consulta un professional qualificat abans de signar documents, lliurar diners o assumir compromisos. Ojo al Piso no substitueix l’assessorament jurídic, fiscal, financer o tècnic.",
+    "Este informe elaborouse coa axuda da intelixencia artificial e pode conter erros, omisións ou información desactualizada. Verifica a información en fontes oficiais e consulta un profesional cualificado antes de asinar documentos, entregar cartos ou asumir compromisos. Ojo al Piso non substitúe o asesoramento xurídico, fiscal, financeiro ou técnico.",
+    "Txosten hau adimen artifizialaren laguntzaz egin da eta akatsak, hutsuneak edo informazio zaharkitua izan ditzake. Egiaztatu informazioa iturri ofizialetan eta kontsultatu profesional kualifikatu bati dokumentuak sinatu, dirua eman edo konpromisoak hartu aurretik. Ojo al Pisok ez du ordezkatzen aholkularitza juridikoa, fiskala, finantzarioa edo teknikoa.",
+    "This report was prepared with the help of artificial intelligence and may contain errors, omissions or outdated information. Check official sources and consult a qualified professional before signing documents, making payments or entering into commitments. Ojo al Piso does not replace legal, tax, financial or technical advice."
+  ]
+};
+const index = ["es","ca","gl","eu","en"].indexOf(lang);
+const t = key => terms[key][index];
+const main = document.querySelector("main");
+const nav = document.querySelector("nav");
+const notice = document.querySelector("#notice");
+const tasks = report.tareas || [];
+
+function add(parent, tag, content = "", css = "") {
+  const node = document.createElement(tag);
+  node.className = css;
+  node.textContent = content;
+  parent.append(node);
+  return node;
+}
+function section(title) {
+  const block = add(main, "section");
+  add(block, "h2", title);
+  return block;
+}
+function button(parent, label, action, css) {
+  const control = add(parent, "button", label, css);
+  control.onclick = action;
+  return control;
+}
+function edited() {
+  feedback.textContent = "";
+  notice.textContent = t("reminder");
+}
+function notes(parent, item, key, label) {
+  const field = add(parent, "textarea");
+  field.rows = key === "nota" ? 1 : 3;
+  field.setAttribute("aria-label", label);
+  field.placeholder = t("note");
+  field.value = item[key] || "";
+  const printed = add(parent, "p", field.value, "print");
+  field.oninput = () => {
+    printed.textContent = item[key] = field.value;
+    edited();
+  };
+}
+function save() {
+  // La copia solo necesita los datos y la plantilla. Los controles se reconstruyen al abrirla.
+  const copy = document.documentElement.cloneNode(true);
+  copy.querySelector("main").replaceChildren(copy.querySelector("header"),copy.querySelector("noscript"),copy.querySelector("#notice"));
+  copy.querySelector("nav").replaceChildren();
+  copy.querySelector("#notice").textContent = "";
+  copy.querySelector("#report-data").textContent = JSON.stringify(report).replaceAll("<","\\u003c");
+  const file = new Blob(["<!doctype html>\n",copy.outerHTML], {type:"text/html;charset=utf-8"});
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = report.id + ".html";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+  notice.textContent = t("download");
+  feedback.textContent = t("download");
+}
+
+document.documentElement.lang = lang;
+document.title = report.titulo + " · Ojo al Piso";
+button(nav,t("print"),() => window.print());
+button(nav,t("save"),save,"primary");
+const intro = add(main,"div","","intro");
+const date = new Date(report.fecha+"T00:00:00").toLocaleDateString(lang === "en" ? "en-GB" : lang+"-ES",{dateStyle:"long"});
+add(intro,"div",t("report")+"   /   "+date,"meta screen");
+document.querySelector(".report-date .meta").textContent = t("report");
+const printedDate = document.querySelector(".report-date time");
+printedDate.dateTime = report.fecha;
+printedDate.textContent = date;
+add(intro,"h1",report.titulo);
+if (report.ubicacion) add(intro,"p",report.ubicacion);
+if (report.conclusion || report.resumen) {
+  const summary = add(main,"div","","summary");
+  add(summary,"div",t("decision"),"meta");
+  if (report.conclusion) add(summary,"h2",report.conclusion);
+  if (report.resumen) add(summary,"p",report.resumen);
+}
+if (report.datos?.length) {
+  const facts = add(main,"section","","facts");
+  for (const d of report.datos) {
+    const card = add(facts,"div","","fact");
+    add(card,"small",d.etiqueta);
+    add(card,"strong",d.valor);
+    add(card,"span",t(d.estado),"badge "+d.estado);
+  }
+}
+function addPhoto(image) {
+  const figure = add(main,"figure");
+  const img = add(figure,"img");
+  img.alt = image.descripcion;
+  img.src = image.src;
+  add(figure,"figcaption",image.descripcion);
+}
+if (report.riesgos?.length) {
+  const risks = section(t("risks"));
+  risks.classList.add("risks");
+  const order = {alto:0,medio:1,bajo:2};
+  for (const risk of [...report.riesgos].sort((a,b) => order[a.nivel]-order[b.nivel])) {
+    const row = add(risks,"article","","risk");
+    add(row,"span",t(risk.nivel),"badge "+risk.nivel);
+    const body = add(row,"div");
+    add(body,"h3",risk.titulo);
+    add(body,"p",risk.detalle);
+    add(body,"p",risk.accion,"action");
+  }
+}
+for (const image of report.imagenes || []) addPhoto(image);
+if (report.formato === "visita") {
+  main.classList.add("visit");
+  const risks = main.querySelector(".risks");
+  if (risks) main.append(risks);
+}
+for (const part of report.secciones || []) {
+  if (!part.puntos.length) continue;
+  const block = section(part.titulo);
+  if (part.estilo === "pagina") block.classList.add("page");
+  if (part.estilo === "consejos") block.classList.add("tips");
+  const list = add(block,"ul");
+  for (const point of part.puntos) add(list,"li",point);
+}
+function checklist() {
+  const block = section(t("tasks"));
+  block.classList.add("checklist");
+  const count = add(block,"strong");
+  count.setAttribute("role","status");
+  const bar = add(block,"progress");
+  bar.max = tasks.length;
+  bar.setAttribute("aria-label",t("done"));
+  add(block,"small",t("warning"));
+  const filters = add(block,"div","","filters screen");
+  const groups = new Map();
+  const rows = new Map();
+  let filter = "all";
+  function refresh() {
+    const done = tasks.filter(task => task.estado !== "pendiente").length;
+    const issues = tasks.filter(task => task.estado === "problema").length;
+    count.textContent = t("done")+" "+done+" / "+tasks.length+"   ·   "+t("problema")+" "+issues;
+    bar.value = done;
+    for (const [task,row] of rows) {
+      row.hidden = filter !== "all" && (filter === "open") !== (task.estado === "pendiente");
+    }
+    for (const group of groups.values()) group.hidden = !group.querySelector(".task:not([hidden])");
+    for (const btn of filters.children) btn.setAttribute("aria-pressed",btn.value === filter);
+  }
+  for (const key of ["all","open","done"]) {
+    button(filters,t(key),() => {filter = key; refresh()}).value = key;
+  }
+  for (const task of tasks) {
+    task.estado ??= "pendiente";
+    if (!groups.has(task.grupo)) {
+      const group = add(block,"div","","group");
+      add(group,"h3",task.grupo);
+      groups.set(task.grupo,group);
+    }
+    const row = add(groups.get(task.grupo),"div","","task");
+    rows.set(task,row);
+    const line = add(row,"div","","row");
+    const label = add(line,"label",task.texto);
+    const select = add(line,"select","",task.estado);
+    label.htmlFor = select.id = "task-"+task.id;
+    for (const state of ["pendiente","bien","problema"]) add(select,"option",t(state)).value = state;
+    select.value = task.estado;
+    const printed = add(line,"strong",t(task.estado),"print");
+    select.onchange = () => {
+      task.estado = select.className = select.value;
+      printed.textContent = t(task.estado);
+      refresh();
+      edited();
+    };
+    notes(row,task,"nota",t("note")+" · "+task.texto);
+  }
+  refresh();
+}
+if (tasks.length) checklist();
+const personal = section(t("notes"));
+personal.id = "notes";
+notes(personal,report,"notas",t("notes"));
+add(personal,"small",t("reminder"),"screen");
+const actions = add(personal,"div","","filters screen");
+button(actions,t("save"),save,"primary");
+const feedback = add(personal,"small","","screen");
+feedback.setAttribute("role","status");
+function browserStorage() {
+  const key = "ojo-al-piso:"+report.id+":"+report.fecha;
+  const controls = add(actions,"div","","row");
+  function unavailable() {
+    controls.hidden = true;
+    feedback.textContent = t("reminder");
+  }
+  button(controls,t("store"),() => {
+    try {
+      const state = tasks.map(({id,estado,nota}) => ({id,estado,nota}));
+      localStorage.setItem(key,JSON.stringify({notas:report.notas,tareas:state}));
+      restore.hidden = false;
+      feedback.textContent = t("stored");
+    } catch { unavailable() }
+  });
+  const restore = button(controls,t("restore"),() => {
+    if (!confirm(t("replace"))) return;
+    try {
+      const saved = JSON.parse(localStorage.getItem(key));
+      const previous = new Map(saved.tareas.map(item => [item.id,item]));
+      for (const task of tasks) {
+        const old = previous.get(task.id);
+        if (!old || !["pendiente","bien","problema"].includes(old.estado)) continue;
+        const select = document.getElementById("task-"+task.id);
+        select.value = old.estado;
+        select.onchange();
+        const field = select.closest(".task").querySelector("textarea");
+        field.value = typeof old.nota === "string" ? old.nota : "";
+        field.oninput();
+      }
+      const area = personal.querySelector("textarea");
+      area.value = typeof saved.notas === "string" ? saved.notas : "";
+      area.oninput();
+      feedback.textContent = t("reminder");
+    } catch { unavailable() }
+  });
+  try { restore.hidden = !localStorage.getItem(key) }
+  catch { controls.hidden = true }
+}
+browserStorage();
+if (report.fuentes?.length) {
+  const list = add(section(t("sources")),"ul");
+  for (const source of report.fuentes) {
+    const li = add(list,"li");
+    if (!source.url) {
+      li.textContent = source.titulo;
+      continue;
+    }
+    const link = add(li,"a",source.titulo);
+    link.href = source.url;
+    link.rel = "noopener noreferrer";
+    link.target = "_blank";
+  }
+}
+const footer = add(main,"footer");
+add(footer,"strong",t("warningTitle"));
+add(footer,"p",t("disclaimer"));
+const repository = document.querySelector(".brand a").cloneNode(true);
+repository.textContent = repository.href;
+footer.append(t("credit")+" · ",repository);
+</script>
+</body>
+</html>
