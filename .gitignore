@@ -27,5 +27,6 @@ build/
 dist/
 *.egg-info/
 
-# Borrador de publicación local
+# Evaluaciones internas y borrador de publicación
+/evals/
 /LANZAMIENTO.md

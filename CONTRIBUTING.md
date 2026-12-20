@@ -8,7 +8,7 @@ Describe la decisión de compra que quieres mejorar y usa un caso ficticio. Indi
 - Para otra comunidad, añade `references/comunidades-autonomas/<nombre>.md`. Usa minúsculas sin tildes y guiones entre palabras. Enlázala desde la tabla de [SKILL.md](SKILL.md).
 - Explica qué cambia respecto del marco general, cuándo comprobarlo y qué organismo resuelve la duda. Incluye una fuente oficial directa, jurisdicción, fecha de consulta y vigencia aplicable.
 - Si cambia una norma, contrasta el texto consolidado y la disposición publicada. Comprueba transitorios y fecha del hecho antes de modificar el criterio.
-- Añade un [caso de evaluación](evals/casos-de-prueba.md) con entrada ficticia, comportamiento esperado, riesgo que detectar, error que evitar y criterio observable.
+- Añade un [caso de evaluación](tests/casos-de-prueba.md) con entrada ficticia, comportamiento esperado, riesgo que detectar, error que evitar y criterio observable.
 
 ## Verificación
 

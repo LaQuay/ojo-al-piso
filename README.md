@@ -113,7 +113,7 @@ Evita guardar en equipos compartidos y revisa el contenido antes de enviarlo.
 
 ## Colabora
 
-Consulta [cómo contribuir](CONTRIBUTING.md) y los [15 casos ficticios](evals/casos-de-prueba.md). Puedes proponer una
+Consulta [cómo contribuir](CONTRIBUTING.md) y los [15 casos ficticios](tests/casos-de-prueba.md). Puedes proponer una
 mejora a partir de una sola pregunta que el agente haya resuelto mal.
 
 Marc Vila (LaQuay) · [Licencia MIT](LICENSE)
