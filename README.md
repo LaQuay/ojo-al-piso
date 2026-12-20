@@ -16,6 +16,8 @@ Puedes empezar con una duda concreta o aportar municipio, presupuesto y requisit
 
 ## Ejemplo
 
+[**Prueba el informe interactivo en tu navegador**](https://laquay.github.io/ojo-al-piso/)
+
 [Abre el informe de ejemplo en PDF](examples/ejemplo-informe.pdf) · [Descarga el HTML interactivo](examples/ejemplo-informe.html) · [Prueba el ejemplo parcial en catalán](examples/parcial.html)
 
 Una pareja compara tres pisos en Sabadell. El del patio cuesta 228.000 € y tiene ascensor, pero hay tres escalones en el portal. Necesitan entrar sin subir ninguno. Puedes probar el informe sin instalar la skill.
@@ -46,7 +48,7 @@ Abre una sesión nueva y prueba «Usa ojo-al-piso para preparar mi primera visit
 
 En el ejemplo, prueba la entrada lateral. Marca un problema, escribe «También hay un escalón» y guarda una copia. Pregunta al asistente «Necesitamos acceso sin escalones. ¿Qué cambia después de la visita?». El HTML guarda tus notas y el asistente revisa la recomendación.
 
-Descarga el [archivo HTML de ejemplo](examples/ejemplo-informe.html) y ábrelo en el navegador. Si ves código, usa **Download raw file**. El informe funciona sin conexión; algunos visores de móvil o mensajería bloquean JavaScript.
+Usa datos ficticios en la demo. Para probarla sin conexión, pulsa **Guardar copia HTML** y abre la descarga en tu navegador. Algunos visores de móvil o mensajería bloquean JavaScript.
 
 1. Marca una comprobación como conforme o con problema, filtra las pendientes y añade notas.
 2. Pulsa **Guardar copia HTML** y vuelve a abrir la descarga para continuar. También puedes guardar en el navegador si lo permite.
